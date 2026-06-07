@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Recompensas</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <div id="vista-usuarios" class="view active">
+        <h2>Mi Perfil</h2>
+        <div class="profile-card">
+            <div class="profile-photo" onclick="document.getElementById('input-foto').click();">
+                <img id="foto-usuario" src="https://via.placeholder.com/100?text=Foto" alt="Foto de Usuario">
+            </div>
+            
+            <input type="file" id="input-foto" accept="image/*" style="display: none;">
+            <button class="btn-upload" onclick="document.getElementById('input-foto').click();">Cambiar Fotografía</button>
+            
+            <h3>Yago Ramos</h3>
+            <p>ID: #482910</p>
+            
+            <div id="marcador-puntos" class="points-box">
+                ⭐ 400 Puntos
+            </div>
+            
+            <p style="font-size: 14px; margin-top: 10px;">Tu QR Único</p>
+            <div class="qr-code">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=YagoRamos-482910" alt="QR Code">
+            </div>
+        </div>
+    </div>
+
+    <div id="vista-premio" class="view">
+        <h2>Tienda de Premios</h2>
+        <div class="store-grid">
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1606405307525-2e61be8c9629?w=300&q=80" alt="Termo">
+                </div>
+                <div class="product-title">Termo</div>
+                <div class="product-price">200 pts</div>
+                <button class="btn-canjear" onclick="canjearPremio('Termo', 200)">Canjear</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594966779383-7c85c3917452?w=300&q=80" alt="Minicompostera">
+                </div>
+                <div class="product-title">Minicompostera</div>
+                <div class="product-price">700 pts</div>
+                <button class="btn-canjear" onclick="canjearPremio('Minicompostera', 700)">Canjear</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1620619717770-b7da7d922a90?w=300&q=80" alt="Set Cubiertos Bambú">
+                </div>
+                <div class="product-title">Set Cubiertos Bambú</div>
+                <div class="product-price">100 pts</div>
+                <button class="btn-canjear" onclick="canjearPremio('Set Cubiertos Bambú', 100)">Canjear</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=300&q=80" alt="Lámpara Solar">
+                </div>
+                <div class="product-title">Lámpara Solar</div>
+                <div class="product-price">80 pts</div>
+                <button class="btn-canjear" onclick="canjearPremio('Lámpara Solar', 80)">Canjear</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=300&q=80" alt="Detergente Biodegradable">
+                </div>
+                <div class="product-title">Detergente Biodegradable</div>
+                <div class="product-price">30 pts</div>
+                <button class="btn-canjear" onclick="canjearPremio('Detergente Biodegradable', 30)">Canjear</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=300&q=80" alt="Escoba">
+                </div>
+                <div class="product-title">Escoba</div>
+                <div class="product-price">60 pts</div>
+                <button class="btn-canjear" onclick="canjearPremio('Escoba', 60)">Canjear</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=300&q=80" alt="Streaming">
+                </div>
+                <div class="product-title">Suscripción Streaming</div>
+                <div class="product-price">300 pts</div>
+                <button class="btn-canjear" onclick="canjearPremio('Suscripción Streaming', 300)">Canjear</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="vista-mapa" class="view">
+        <h2>Mi Ubicación Actual</h2>
+        <div id="map"></div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-slot active" onclick="cambiarVista('vista-usuarios', this)">Usuarios</div>
+        <div class="nav-slot" onclick="cambiarVista('vista-premio', this)">Premio</div>
+        <div class="nav-slot" onclick="cambiarVista('vista-mapa', this)">Mapa</div>
+    </nav>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
